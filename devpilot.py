@@ -32,7 +32,7 @@ def _as_json_text(arguments):
         return "{}"
     return arguments if isinstance(arguments, str) else json.dumps(arguments)
 
-def llm_call(messages, tools=None, max_tokens=1024, timeout=60):
+def llm_call(messages, tools=None, max_tokens=None, timeout=90):
     """One chat completions call. Returns {"content", "tool_calls": [{"id","name","arguments"}], "usage", "cached"}."""
     cfg = llm_config()
     model = cfg["model"] if cfg else os.environ.get("LLM_MODEL", "")
@@ -45,9 +45,12 @@ def llm_call(messages, tools=None, max_tokens=1024, timeout=60):
     if cfg is None:
         raise LLMError("No LLM configured (set LLM_API_KEY and LLM_MODEL) and no cached reply for this request.")
 
-    body = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": 0}
+    body = {"model": model, "messages": messages, "temperature": 0,
+            "max_tokens": max_tokens or int(os.environ.get("LLM_MAX_TOKENS") or 4096)}
     if tools:
         body["tools"], body["tool_choice"] = tools, "auto"
+    if os.environ.get("LLM_EXTRA"):
+        body.update(json.loads(os.environ["LLM_EXTRA"]))          # provider-specific fields, e.g. reasoning effort
     data = None
     for attempt in range(6):
         wait = 60.0 / cfg["rpm"] - (time.time() - _last_call_time[0])     # rate limiter

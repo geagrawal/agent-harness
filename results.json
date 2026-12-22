@@ -3,16 +3,85 @@
   "fixed": 40,
   "tasks": 40
  },
+ "coding": [
+  {
+   "system": "single-shot",
+   "tasks": 3,
+   "success": 3,
+   "rate": 1.0,
+   "avg_llm_calls": 1.0,
+   "avg_tokens": 490,
+   "avg_seconds": 2.5
+  },
+  {
+   "system": "single-shot + tests",
+   "tasks": 3,
+   "success": 2,
+   "rate": 0.667,
+   "avg_llm_calls": 1.0,
+   "avg_tokens": 855,
+   "avg_seconds": 11.7
+  },
+  {
+   "system": "agent",
+   "tasks": 3,
+   "success": 2,
+   "rate": 0.667,
+   "avg_llm_calls": 7.3,
+   "avg_tokens": 7779,
+   "avg_seconds": 58.3
+  }
+ ],
  "data_oracle": {
   "strict": 36,
   "questions": 36
  },
+ "data": [
+  {
+   "system": "single-shot",
+   "tasks": 3,
+   "success": 3,
+   "avg_llm_calls": 1.0,
+   "avg_tokens": 1364,
+   "avg_seconds": 8.8,
+   "strict_rate": 1.0,
+   "lenient_rate": 1.0,
+   "easy": "1/1",
+   "medium": "1/1",
+   "hard": "1/1"
+  },
+  {
+   "system": "agent",
+   "tasks": 3,
+   "success": 2,
+   "avg_llm_calls": 3.7,
+   "avg_tokens": 2025,
+   "avg_seconds": 31.8,
+   "strict_rate": 0.667,
+   "lenient_rate": 0.667,
+   "easy": "0/1",
+   "medium": "1/1",
+   "hard": "1/1"
+  }
+ ],
  "review_oracle": {
   "hits": 40,
   "tasks": 40
  },
  "review_chance": 0.12,
+ "review": {
+  "system": "review agent",
+  "tasks": 3,
+  "success": 3,
+  "avg_llm_calls": 2.0,
+  "avg_tokens": 1052,
+  "avg_seconds": 17.4,
+  "exact_rate": 1.0,
+  "within_1_line": 1.0,
+  "no_finding": 0,
+  "chance": 0.12
+ },
  "routing_rules": 0.92,
- "model": null,
- "tasks_per_eval": 10
+ "model": "openai/gpt-oss-120b",
+ "tasks_per_eval": 3
 }
