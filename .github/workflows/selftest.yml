@@ -1,0 +1,19 @@
+name: selftest
+on: [push, pull_request]
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependency
+        run: pip install pytest
+      - name: Download data
+        run: |
+          mkdir -p data
+          git clone --depth 1 -q https://github.com/jkoppel/QuixBugs.git data/QuixBugs
+          curl -sSL -o data/chinook.sqlite https://raw.githubusercontent.com/lerocha/chinook-database/master/ChinookDatabase/DataSources/Chinook_Sqlite.sqlite
+      - name: Run offline self-test
+        run: python selftest.py

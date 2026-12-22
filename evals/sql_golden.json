@@ -1,0 +1,218 @@
+[
+ {
+  "id": 1,
+  "difficulty": "easy",
+  "question": "How many customers are there?",
+  "sql": "SELECT COUNT(*) FROM Customer"
+ },
+ {
+  "id": 2,
+  "difficulty": "easy",
+  "question": "How many tracks are in the catalog?",
+  "sql": "SELECT COUNT(*) FROM Track"
+ },
+ {
+  "id": 3,
+  "difficulty": "easy",
+  "question": "List the names of all media types.",
+  "sql": "SELECT Name FROM MediaType"
+ },
+ {
+  "id": 4,
+  "difficulty": "easy",
+  "question": "How many employees does the company have?",
+  "sql": "SELECT COUNT(*) FROM Employee"
+ },
+ {
+  "id": 5,
+  "difficulty": "easy",
+  "question": "What is the total revenue across all invoices?",
+  "sql": "SELECT ROUND(SUM(Total), 2) FROM Invoice"
+ },
+ {
+  "id": 6,
+  "difficulty": "easy",
+  "question": "How many customers are from Brazil?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Brazil'"
+ },
+ {
+  "id": 7,
+  "difficulty": "easy",
+  "question": "What is the name of the longest track?",
+  "sql": "SELECT Name FROM Track ORDER BY Milliseconds DESC LIMIT 1"
+ },
+ {
+  "id": 8,
+  "difficulty": "easy",
+  "question": "How many albums are there?",
+  "sql": "SELECT COUNT(*) FROM Album"
+ },
+ {
+  "id": 9,
+  "difficulty": "easy",
+  "question": "What is the average invoice total?",
+  "sql": "SELECT ROUND(AVG(Total), 2) FROM Invoice"
+ },
+ {
+  "id": 10,
+  "difficulty": "easy",
+  "question": "In which cities do the employees live?",
+  "sql": "SELECT DISTINCT City FROM Employee"
+ },
+ {
+  "id": 11,
+  "difficulty": "easy",
+  "question": "From how many different countries do customers come?",
+  "sql": "SELECT COUNT(DISTINCT Country) FROM Customer"
+ },
+ {
+  "id": 12,
+  "difficulty": "easy",
+  "question": "How many tracks are longer than 5 minutes?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds > 300000"
+ },
+ {
+  "id": 13,
+  "difficulty": "medium",
+  "question": "Which country has the most customers?",
+  "sql": "SELECT Country FROM Customer GROUP BY Country ORDER BY COUNT(*) DESC LIMIT 1"
+ },
+ {
+  "id": 14,
+  "difficulty": "medium",
+  "question": "Which genre has the most tracks?",
+  "sql": "SELECT g.Name FROM Genre g JOIN Track t ON t.GenreId = g.GenreId GROUP BY g.GenreId ORDER BY COUNT(*) DESC LIMIT 1"
+ },
+ {
+  "id": 15,
+  "difficulty": "medium",
+  "question": "What are the top 5 countries by total revenue, and how much revenue did each bring in?",
+  "sql": "SELECT BillingCountry, ROUND(SUM(Total), 2) FROM Invoice GROUP BY BillingCountry ORDER BY SUM(Total) DESC LIMIT 5"
+ },
+ {
+  "id": 16,
+  "difficulty": "medium",
+  "question": "How many tracks does the artist Iron Maiden have?",
+  "sql": "SELECT COUNT(*) FROM Track t JOIN Album al ON al.AlbumId = t.AlbumId JOIN Artist ar ON ar.ArtistId = al.ArtistId WHERE ar.Name = 'Iron Maiden'"
+ },
+ {
+  "id": 17,
+  "difficulty": "medium",
+  "question": "Which artist has the most albums?",
+  "sql": "SELECT ar.Name FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId GROUP BY ar.ArtistId ORDER BY COUNT(*) DESC LIMIT 1"
+ },
+ {
+  "id": 18,
+  "difficulty": "medium",
+  "question": "How many invoices were issued in 2023?",
+  "sql": "SELECT COUNT(*) FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2023'"
+ },
+ {
+  "id": 19,
+  "difficulty": "medium",
+  "question": "What was the total revenue in each year?",
+  "sql": "SELECT strftime('%Y', InvoiceDate), ROUND(SUM(Total), 2) FROM Invoice GROUP BY 1"
+ },
+ {
+  "id": 20,
+  "difficulty": "medium",
+  "question": "Which employee supports the most customers? Give the first and last name.",
+  "sql": "SELECT e.FirstName, e.LastName FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId GROUP BY e.EmployeeId ORDER BY COUNT(*) DESC LIMIT 1"
+ },
+ {
+  "id": 21,
+  "difficulty": "medium",
+  "question": "How many tracks are in the Jazz genre?",
+  "sql": "SELECT COUNT(*) FROM Track t JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Jazz'"
+ },
+ {
+  "id": 22,
+  "difficulty": "medium",
+  "question": "What is the average track length in minutes for the Rock genre?",
+  "sql": "SELECT ROUND(AVG(t.Milliseconds) / 60000.0, 2) FROM Track t JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Rock'"
+ },
+ {
+  "id": 23,
+  "difficulty": "medium",
+  "question": "How many tracks have never been purchased?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE TrackId NOT IN (SELECT TrackId FROM InvoiceLine)"
+ },
+ {
+  "id": 24,
+  "difficulty": "medium",
+  "question": "Which media type has generated the most revenue?",
+  "sql": "SELECT m.Name FROM MediaType m JOIN Track t ON t.MediaTypeId = m.MediaTypeId JOIN InvoiceLine il ON il.TrackId = t.TrackId GROUP BY m.MediaTypeId ORDER BY SUM(il.UnitPrice * il.Quantity) DESC LIMIT 1"
+ },
+ {
+  "id": 25,
+  "difficulty": "medium",
+  "question": "Which year had the highest total revenue?",
+  "sql": "SELECT strftime('%Y', InvoiceDate) FROM Invoice GROUP BY 1 ORDER BY SUM(Total) DESC LIMIT 1"
+ },
+ {
+  "id": 26,
+  "difficulty": "medium",
+  "question": "Which customer has spent the most in total? Give the first and last name.",
+  "sql": "SELECT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId GROUP BY c.CustomerId ORDER BY SUM(i.Total) DESC LIMIT 1"
+ },
+ {
+  "id": 27,
+  "difficulty": "hard",
+  "question": "What are the top 3 genres by revenue, and how much revenue did each generate?",
+  "sql": "SELECT g.Name, ROUND(SUM(il.UnitPrice * il.Quantity), 2) FROM Genre g JOIN Track t ON t.GenreId = g.GenreId JOIN InvoiceLine il ON il.TrackId = t.TrackId GROUP BY g.GenreId ORDER BY SUM(il.UnitPrice * il.Quantity) DESC LIMIT 3"
+ },
+ {
+  "id": 28,
+  "difficulty": "hard",
+  "question": "Which artist has generated the most revenue?",
+  "sql": "SELECT ar.Name FROM Artist ar JOIN Album al ON al.ArtistId = ar.ArtistId JOIN Track t ON t.AlbumId = al.AlbumId JOIN InvoiceLine il ON il.TrackId = t.TrackId GROUP BY ar.ArtistId ORDER BY SUM(il.UnitPrice * il.Quantity) DESC LIMIT 1"
+ },
+ {
+  "id": 29,
+  "difficulty": "hard",
+  "question": "For each employee who supports customers, what is the total revenue from the customers they support? Give last name and revenue.",
+  "sql": "SELECT e.LastName, ROUND(SUM(i.Total), 2) FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId JOIN Invoice i ON i.CustomerId = c.CustomerId GROUP BY e.EmployeeId"
+ },
+ {
+  "id": 30,
+  "difficulty": "hard",
+  "question": "Which customers have spent more than 45 dollars in total? Give their last names.",
+  "sql": "SELECT c.LastName FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId GROUP BY c.CustomerId HAVING SUM(i.Total) > 45"
+ },
+ {
+  "id": 31,
+  "difficulty": "hard",
+  "question": "What percentage of all tracks are in the Rock genre?",
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN g.Name = 'Rock' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM Track t JOIN Genre g ON g.GenreId = t.GenreId"
+ },
+ {
+  "id": 32,
+  "difficulty": "hard",
+  "question": "How many different customers have bought at least one Jazz track?",
+  "sql": "SELECT COUNT(DISTINCT i.CustomerId) FROM Invoice i JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId JOIN Track t ON t.TrackId = il.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Jazz'"
+ },
+ {
+  "id": 33,
+  "difficulty": "hard",
+  "question": "What is the average number of tracks per album?",
+  "sql": "SELECT ROUND(AVG(n), 2) FROM (SELECT COUNT(*) AS n FROM Track GROUP BY AlbumId)"
+ },
+ {
+  "id": 34,
+  "difficulty": "hard",
+  "question": "Which genre is the most purchased by customers in Germany, by number of tracks bought?",
+  "sql": "SELECT g.Name FROM Genre g JOIN Track t ON t.GenreId = g.GenreId JOIN InvoiceLine il ON il.TrackId = t.TrackId JOIN Invoice i ON i.InvoiceId = il.InvoiceId WHERE i.BillingCountry = 'Germany' GROUP BY g.GenreId ORDER BY SUM(il.Quantity) DESC LIMIT 1"
+ },
+ {
+  "id": 35,
+  "difficulty": "hard",
+  "question": "Which album has the highest total sales revenue?",
+  "sql": "SELECT al.Title FROM Album al JOIN Track t ON t.AlbumId = al.AlbumId JOIN InvoiceLine il ON il.TrackId = t.TrackId GROUP BY al.AlbumId ORDER BY SUM(il.UnitPrice * il.Quantity) DESC LIMIT 1"
+ },
+ {
+  "id": 36,
+  "difficulty": "hard",
+  "question": "How many customers live in a different country than the employee who supports them?",
+  "sql": "SELECT COUNT(*) FROM Customer c JOIN Employee e ON e.EmployeeId = c.SupportRepId WHERE c.Country <> e.Country"
+ }
+]

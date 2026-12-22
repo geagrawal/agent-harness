@@ -1,0 +1,18 @@
+{
+ "coding_oracle": {
+  "fixed": 40,
+  "tasks": 40
+ },
+ "data_oracle": {
+  "strict": 36,
+  "questions": 36
+ },
+ "review_oracle": {
+  "hits": 40,
+  "tasks": 40
+ },
+ "review_chance": 0.12,
+ "routing_rules": 0.92,
+ "model": null,
+ "tasks_per_eval": 10
+}

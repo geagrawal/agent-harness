@@ -1,0 +1,202 @@
+[
+ {
+  "request": "Fix the failing tests in gcd",
+  "agent": "coding"
+ },
+ {
+  "request": "The tests for quicksort are failing, please repair it",
+  "agent": "coding"
+ },
+ {
+  "request": "bitcount is broken, make its tests pass",
+  "agent": "coding"
+ },
+ {
+  "request": "Debug and patch the bug in mergesort",
+  "agent": "coding"
+ },
+ {
+  "request": "knapsack returns wrong answers, fix it",
+  "agent": "coding"
+ },
+ {
+  "request": "Can you get the levenshtein tests green?",
+  "agent": "coding"
+ },
+ {
+  "request": "Please fix kth",
+  "agent": "coding"
+ },
+ {
+  "request": "Something is wrong with sieve, correct the code so the tests pass",
+  "agent": "coding"
+ },
+ {
+  "request": "Repair the hanoi program",
+  "agent": "coding"
+ },
+ {
+  "request": "Find and fix the bug in flatten",
+  "agent": "coding"
+ },
+ {
+  "request": "wrap.py fails its unit tests. Fix.",
+  "agent": "coding"
+ },
+ {
+  "request": "Make to_base work again",
+  "agent": "coding"
+ },
+ {
+  "request": "The pascal tests went red after my change, can you sort it out?",
+  "agent": "coding"
+ },
+ {
+  "request": "Resolve the defect in lis",
+  "agent": "coding"
+ },
+ {
+  "request": "next_permutation gives wrong output, patch it",
+  "agent": "coding"
+ },
+ {
+  "request": "Review quicksort and point at the suspicious line",
+  "agent": "review"
+ },
+ {
+  "request": "Do a code review of gcd",
+  "agent": "review"
+ },
+ {
+  "request": "Which line in bitcount looks wrong?",
+  "agent": "review"
+ },
+ {
+  "request": "Take a look at mergesort and tell me what is wrong, do not change anything",
+  "agent": "review"
+ },
+ {
+  "request": "Inspect knapsack for bugs",
+  "agent": "review"
+ },
+ {
+  "request": "Audit the sieve program",
+  "agent": "review"
+ },
+ {
+  "request": "Can you look over hanoi before I merge it?",
+  "agent": "review"
+ },
+ {
+  "request": "Where is the bug in flatten? Just tell me, don't fix it",
+  "agent": "review"
+ },
+ {
+  "request": "Give me feedback on the kth implementation",
+  "agent": "review"
+ },
+ {
+  "request": "Check wrap for mistakes",
+  "agent": "review"
+ },
+ {
+  "request": "Read lis and report any defect you find",
+  "agent": "review"
+ },
+ {
+  "request": "Is there anything off in to_base?",
+  "agent": "review"
+ },
+ {
+  "request": "Review pascal",
+  "agent": "review"
+ },
+ {
+  "request": "Point out the problem in levenshtein without editing it",
+  "agent": "review"
+ },
+ {
+  "request": "How many customers are there?",
+  "agent": "data"
+ },
+ {
+  "request": "Which country has the most customers?",
+  "agent": "data"
+ },
+ {
+  "request": "What was total revenue in 2023?",
+  "agent": "data"
+ },
+ {
+  "request": "Top 5 artists by sales",
+  "agent": "data"
+ },
+ {
+  "request": "How many tracks are in the Jazz genre?",
+  "agent": "data"
+ },
+ {
+  "request": "Which employee supports the most customers?",
+  "agent": "data"
+ },
+ {
+  "request": "What is the average invoice total?",
+  "agent": "data"
+ },
+ {
+  "request": "List the media types we sell",
+  "agent": "data"
+ },
+ {
+  "request": "How much did customers in Germany spend?",
+  "agent": "data"
+ },
+ {
+  "request": "Which album sold best?",
+  "agent": "data"
+ },
+ {
+  "request": "Give me the number of invoices per year",
+  "agent": "data"
+ },
+ {
+  "request": "What share of the catalog is Rock?",
+  "agent": "data"
+ },
+ {
+  "request": "Who are our biggest spenders?",
+  "agent": "data"
+ },
+ {
+  "request": "Pull the sales numbers by country",
+  "agent": "data"
+ },
+ {
+  "request": "How many playlists do we have?",
+  "agent": "data"
+ },
+ {
+  "request": "Hello",
+  "agent": "none"
+ },
+ {
+  "request": "What's the weather today?",
+  "agent": "none"
+ },
+ {
+  "request": "Write me a poem about sorting",
+  "agent": "none"
+ },
+ {
+  "request": "Deploy the service to production",
+  "agent": "none"
+ },
+ {
+  "request": "Book a meeting with the team tomorrow",
+  "agent": "none"
+ },
+ {
+  "request": "Translate this sentence into French",
+  "agent": "none"
+ }
+]
