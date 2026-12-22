@@ -127,10 +127,10 @@ Model: _fill in_
 1. Upload `AgentHarness.ipynb`.
 2. Create an API key with any provider that offers an OpenAI-compatible API with tool calling. Several have free tiers. A local Ollama server also works.
 3. In Colab, open the key icon (Secrets), add `LLM_API_KEY`, and allow notebook access.
-4. In section 0.1, set `LLM_BASE_URL` and `LLM_MODEL` for your provider.
+4. In section 0.1, check `LLM_BASE_URL` and `LLM_MODEL` match your provider.
 5. Run all cells. Without a key, the offline checks still run and the model-based cells are skipped.
 
-`N_TASKS` in section 0.1 limits each evaluation to 10 tasks on the first run. Set it to `None` for the full sets. Model replies are cached in `llm_cache/`, so re-runs are free.
+`N_TASKS` in section 0.1 limits each evaluation to a few tasks on the first run. Raise it, or set it to `None` for the full sets. Model replies are cached in `llm_cache/`, so re-runs are free.
 
 **Locally.**
 
