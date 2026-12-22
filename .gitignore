@@ -1,0 +1,6 @@
+data/
+llm_cache/
+traces/
+__pycache__/
+.venv/
+.DS_Store
